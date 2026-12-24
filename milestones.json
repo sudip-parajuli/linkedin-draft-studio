@@ -1,0 +1,65 @@
+{
+  "version": 1,
+  "items": {
+    "pull:5004765497": {
+      "repo": "sudip-parajuli/gym-engine",
+      "type": "pull",
+      "date": "2026-10-25T17:52:17Z",
+      "source": {
+        "title": "Rebuild Gym Engine as a public fitness platform and gym workspace",
+        "number": 1,
+        "merged_at": "2026-10-25T17:52:17Z",
+        "body": "Gym Engine now serves public visitors and independent exercisers alongside gym operators. Anyone can explore diet evidence, food references, 24 movement references, muscle/functional filters, research sources, a source-retrieval assistant, and editable one-time plans without signing in. Personal email/password accounts own saved plans, intake/workouts and optional progress history; authenticated APIs enforce account ownership, origin checks and revision conflicts.\n\nThe rebuild lives in platform/. It includes the existing Nepal gym operations foundation, source-linked educational guides, metadata/canonicals/structured data, private-page noindex rules, a production-only indexing switch, and a dedicated CI workflow. Google/Microsoft OAuth, approved-partner ChatGPT sign-in, verified email/rese",
+        "html_url": "https://github.com/sudip-parajuli/gym-engine/pull/1"
+      }
+    },
+    "pull:5012295497": {
+      "repo": "sudip-parajuli/gym-engine",
+      "type": "pull",
+      "date": "2026-10-26T04:59:39Z",
+      "source": {
+        "title": "Connect personal storage to isolated Neon PostgreSQL branches",
+        "number": 2,
+        "merged_at": "2026-10-26T04:59:39Z",
+        "body": "The live site returned a storage-unavailable response because production had no database or auth secret. Gym Engine now has its own gym_engine database in the existing free Neon organization, with separate production/preview branches and sensitive Vercel variables. EasyMoto is unchanged.\n\nAdd a Vercel database-pool lifecycle helper and an explicit migration build flag. Migration credentials remain in Vercel's secure environment; no credentials are written to source files. A preview-only fictional-data smoke test exercises PostgreSQL-backed accounts, sessions, journal persistence, ownership selection, revision conflicts, and revocation before production migration. Normal builds run without migration flags after rollout.\n\nValidation: 13 unit tests pass, TypeScript passes, dependency audit re",
+        "html_url": "https://github.com/sudip-parajuli/gym-engine/pull/2"
+      }
+    },
+    "pull:5169707808": {
+      "repo": "sudip-parajuli/football-shorts-automation",
+      "type": "pull",
+      "date": "2026-11-06T04:39:07Z",
+      "source": {
+        "title": "Improve football scripts, recover unavailable visuals, and clean captions",
+        "number": 1,
+        "merged_at": "2026-11-06T04:39:07Z",
+        "body": "Prevent unusable football videos from reaching publication and improve both Shorts and documentary content. Whole-word filtering fixes `mma` matching inside `teammate`; generic emergency narration is no longer publishable. Editorial checks, source quotes, specific visual queries and researched historical baselines also apply to counterfactual stories.\n\nVerified photos must match the actual subject/date. Gemini uses an explicit structured-output-compatible endpoint with bounded vision calls; missing photos become clearly labelled local explanatory graphics. All visible asterisk markup is removed from captions and match graphics. Long-form opens on the hook and preserves the spoken scene timeline; thumbnails, music/SFX, publishing checks and manual preview artifacts are improved.\n\nThe latest",
+        "html_url": "https://github.com/sudip-parajuli/football-shorts-automation/pull/1"
+      }
+    },
+    "pull:5183098520": {
+      "repo": "sudip-parajuli/football-shorts-automation",
+      "type": "pull",
+      "date": "2026-11-06T04:54:01Z",
+      "source": {
+        "title": "Fix script rejection loops with structured output and source IDs",
+        "number": 2,
+        "merged_at": "2026-11-06T04:54:01Z",
+        "body": "The daily workflow exhausted all three topics before rendering. Prompts omitted source quotes from their explicit output example, the validator required exact copied quotes, and a title-case heuristic treated diagram labels as named subjects. Groq JSON-object mode also repeatedly returned validation failures while SDK retries waited on rate limits.\n\nGeneral, daily and match Shorts now use one schema-driven writer. Groq GPT-OSS uses strict JSON Schema; Gemini receives the same object schema with required evidence IDs. The application assigns IDs to intact research passages and attaches original quotes/URLs itself, removing fragile model quote-copying. Malformed candidates receive one repair attempt with specific feedback. Unsupported visual queries are replaced using the spoken point rather",
+        "html_url": "https://github.com/sudip-parajuli/football-shorts-automation/pull/2"
+      }
+    },
+    "pull:5184032478": {
+      "repo": "sudip-parajuli/football-shorts-automation",
+      "type": "pull",
+      "date": "2026-11-06T06:46:13Z",
+      "source": {
+        "title": "Improve Short visuals and narration; add Facebook/Instagram photo posts",
+        "number": 3,
+        "merged_at": "2026-11-06T06:46:13Z",
+        "body": "Daily Shorts fell back to equal-time paragraph cards when vision quota ran out. Use real entity photos and stock clips, word-anchored visual beats, measured safe headlines, brief captions and animated football explainers. Configure conversational UK narration with sentence SSML, consistent providers and audio normalization; save visual/voice diagnostics and hold daily public uploads with insufficient real media.\n\nAdd a daily Facebook/Instagram photo-post workflow with manual preview mode, source-backed captions, 4:5 photo overlays, occasional Facebook text-only posts, verified finished-match results and separate penalty-shootout scores. Persist per-platform results and preserve the original credited photo on retries. Integrate exact-identity club badges in motion graphics and public Sports",
+        "html_url": "https://github.com/sudip-parajuli/football-shorts-automation/pull/3"
+      }
+    }
+  }
+}
