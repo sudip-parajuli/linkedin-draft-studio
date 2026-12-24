@@ -1,7 +1,7 @@
 # LinkedIn Draft Studio
 
-Open index.html to draft a post and a Featured section entry from a project milestone you supply. The two built-in examples use the public ToolPot PDF tools and TechWired website inquiry service pages.
+Open index.html to draft a LinkedIn post and Featured entry. Start with a manual milestone, a built-in example, or a public github.com release or merged pull request URL. Tagged releases and the latest-release link work. Review imported notes and add audience context before generating and copying drafts.
 
-Entries stay in the current tab. There are no accounts, API calls, AI fees, or automatic LinkedIn posts. The site links to supplied sources without reading them. Review the output before posting.
+The site reads public milestone metadata directly from GitHub's REST API. It needs no credentials, backend, or paid services and is subject to GitHub's public API limits. Imported Markdown is editable text. Notes imported into the milestone form are limited to 800 characters. Drafts stay in the current tab. Copying is manual and the site does not connect to LinkedIn.
 
-Host the static files from the root of the main branch on GitHub Pages.
+Host the files from the root of the main branch on GitHub Pages.
