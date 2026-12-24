@@ -2,6 +2,7 @@ const watchKey = 'linkedin-draft-studio-watch-v1';
 const watchForm = document.querySelector('#watch-form');
 const watchInput = document.querySelector('#watch-repo');
 const watchButton = document.querySelector('#watch-check');
+const scheduledButton = document.querySelector('#watch-scheduled');
 const watchStatus = document.querySelector('#watch-status');
 const watchList = document.querySelector('#watch-list');
 const watchQueue = document.querySelector('#watch-queue');
@@ -49,6 +50,7 @@ function watchAction(label, callback) {
 }
 
 function renderWatchlist() {
+  scheduledButton.disabled = checking || !storageAvailable || !scheduledFeedUrl();
   watchButton.disabled = checking || !storageAvailable || !watchState.repos.length;
   watchForm.querySelector('button').disabled = checking || !storageAvailable;
   watchList.replaceChildren(...watchState.repos.map(repo => {
@@ -93,7 +95,24 @@ async function checkWatchedRepos(repos = watchState.repos) {
   const errors = [];
   let added = 0;
 
-  for (const repoPath of repos) {
+  const feedUrl = scheduledFeedUrl();
+  if (feedUrl) {
+    try {
+      const response = await fetch(feedUrl, { cache: 'no-cache', signal: AbortSignal.timeout(8000) });
+      if (!response.ok) throw new Error('Scheduled feed unavailable');
+      const feed = await response.json();
+      if (feed.version !== 1) throw new Error('Unknown feed version');
+      for (const [key, item] of Object.entries(feed.items)) {
+        if ((!scheduledOnly && !repos.includes(item.repo)) || Object.hasOwn(watchState.entries, key)) continue;
+        entries[key] = { date: item.date, data: milestoneFromGitHub({ repoPath: item.repo, type: item.type }, item.source) };
+        added++;
+      }
+    } catch {
+      if (scheduledOnly) errors.push('the scheduled feed');
+    }
+  }
+
+  for (const repoPath of scheduledOnly ? [] : repos) {
     const feeds = [
       { type: 'release', path: 'releases?per_page=30', date: 'published_at' },
       { type: 'pull', path: 'pulls?state=closed&sort=updated&direction=desc&per_page=30', date: 'merged_at' }
@@ -145,6 +164,14 @@ function checkWhenVisible() {
   if (document.visibilityState === 'visible' && Date.now() - lastAttempt >= checkInterval) checkWatchedRepos();
 }
 
+function scheduledFeedUrl() {
+  const match = location.hostname.match(/^([a-z\d-]+)\.github\.io$/i);
+  const project = location.pathname.split('/')[1];
+  if (!match || !/^[\w.-]+$/.test(project)) return '';
+  return 'https://raw.githubusercontent.com/' + match[1] + '/' + project + '/draft-feed/milestones.json';
+}
+
+scheduledButton.addEventListener('click', () => checkWatchedRepos([], true));
 watchButton.addEventListener('click', () => checkWatchedRepos());
 window.addEventListener('storage', event => {
   if (event.key !== watchKey && event.key !== null) return;

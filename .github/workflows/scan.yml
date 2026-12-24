@@ -1,0 +1,48 @@
+name: Scan GitHub milestones
+on:
+  schedule:
+    - cron: '17 */6 * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - watched-repos.json
+      - scripts/scan-github.mjs
+      - .github/workflows/scan.yml
+
+permissions:
+  contents: write
+concurrency:
+  group: github-milestone-feed
+
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Prepare feed worktree
+        run: |
+          if git ls-remote --exit-code --heads origin refs/heads/draft-feed > /dev/null; then
+            git fetch origin refs/heads/draft-feed
+            git worktree add --detach "$RUNNER_TEMP/feed" FETCH_HEAD
+          else
+            result=$?
+            if [ "$result" -ne 2 ]; then exit "$result"; fi
+            git worktree add --detach "$RUNNER_TEMP/feed" HEAD
+            git -C "$RUNNER_TEMP/feed" switch --orphan draft-feed
+          fi
+      - name: Scan configured public repositories
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: node scripts/scan-github.mjs "$RUNNER_TEMP/feed/milestones.json"
+      - name: Publish public review feed
+        working-directory: ${{ runner.temp }}/feed
+        run: |
+          git add milestones.json
+          if git diff --cached --quiet; then exit 0; fi
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Refresh public draft feed'
+          git push origin HEAD:refs/heads/draft-feed
