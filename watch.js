@@ -85,8 +85,8 @@ function renderWatchlist() {
   }
 }
 
-async function checkWatchedRepos(repos = watchState.repos) {
-  if (checking || !storageAvailable || !repos.length) return;
+async function checkWatchedRepos(repos = watchState.repos, scheduledOnly = false) {
+  if (checking || !storageAvailable || (!repos.length && !scheduledOnly)) return;
   checking = true;
   lastAttempt = Date.now();
   renderWatchlist();
