@@ -29,8 +29,8 @@ function githubReference(value) {
   }
 }
 
-async function readGitHubMilestone(reference) {
-  const response = await fetch(`https://api.github.com/repos/${reference.repoPath}/${reference.endpoint}`, {
+async function githubRequest(path) {
+  const response = await fetch(`https://api.github.com/repos/${path}`, {
     headers: { Accept: 'application/vnd.github+json' },
     credentials: 'omit',
     signal: AbortSignal.timeout(12000)
@@ -43,7 +43,10 @@ async function readGitHubMilestone(reference) {
   }
   if (!response.ok) throw new Error('GitHub is temporarily unavailable. Try again or enter the milestone manually.');
 
-  const item = await response.json();
+  return response.json();
+}
+
+function milestoneFromGitHub(reference, item) {
   if (reference.type === 'pull' && !item.merged_at) {
     throw new Error('This pull request has not been merged. Choose a merged pull request.');
   }
@@ -67,7 +70,8 @@ importForm.addEventListener('submit', async event => {
   importStatus.textContent = 'Reading GitHub…';
   try {
     const reference = githubReference(importForm.elements.githubUrl.value);
-    const data = await readGitHubMilestone(reference);
+    const item = await githubRequest(reference.repoPath + "/" + reference.endpoint);
+    const data = milestoneFromGitHub(reference, item);
     for (const [key, value] of Object.entries(data)) form.elements.namedItem(key).value = value;
     document.querySelector('#example').value = '';
     importStatus.textContent = 'Imported. Edit the notes and add audience context if useful, then generate drafts.';
