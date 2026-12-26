@@ -24,6 +24,11 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '24'
+      - name: Verify scanner and browser script syntax
+        run: |
+          node --test tests/scan-github.test.mjs
+          node --check github.js
+          node --check watch.js
       - name: Prepare feed worktree
         run: |
           if git ls-remote --exit-code --heads origin refs/heads/draft-feed > /dev/null; then
