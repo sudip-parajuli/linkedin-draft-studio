@@ -60,6 +60,18 @@
         "body": "Daily Shorts fell back to equal-time paragraph cards when vision quota ran out. Use real entity photos and stock clips, word-anchored visual beats, measured safe headlines, brief captions and animated football explainers. Configure conversational UK narration with sentence SSML, consistent providers and audio normalization; save visual/voice diagnostics and hold daily public uploads with insufficient real media.\n\nAdd a daily Facebook/Instagram photo-post workflow with manual preview mode, source-backed captions, 4:5 photo overlays, occasional Facebook text-only posts, verified finished-match results and separate penalty-shootout scores. Persist per-platform results and preserve the original credited photo on retries. Integrate exact-identity club badges in motion graphics and public Sports",
         "html_url": "https://github.com/sudip-parajuli/football-shorts-automation/pull/3"
       }
+    },
+    "pull:6066989681": {
+      "repo": "sudip-parajuli/football-shorts-automation",
+      "type": "pull",
+      "date": "2026-12-26T17:13:07Z",
+      "source": {
+        "title": "Fix scheduled publishing state, refresh topics, and complete paper theme wiring",
+        "number": 4,
+        "merged_at": "2026-12-26T17:13:07Z",
+        "body": "## Changes\n- Save match and social registries in an isolated Git worktree, with concurrent-main retry; preserve the dirty renderer checkout and output artifacts.\n- Add 96 concrete evergreen research topics; exclude used/duplicate topics as before. Exhaustion is a clean no-publication result for daily Shorts, documentaries and social fallback.\n- Extend the existing paper/ink editorial palette to regular Shorts photos, diagrams, captions, and long-form photo/graphics routes while retaining original assets and long-form motion.\n\n## Verification\n- 23 targeted Python/Git regression tests passed, including a simulated concurrent push and dirty renderer checkout.\n- Remotion typecheck, seven caption/layout unit tests, and production bundle passed.\n- Live publication workflows were not rerun. Full ",
+        "html_url": "https://github.com/sudip-parajuli/football-shorts-automation/pull/4"
+      }
     }
   }
 }
