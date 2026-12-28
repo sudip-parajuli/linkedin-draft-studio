@@ -72,6 +72,18 @@
         "body": "## Changes\n- Save match and social registries in an isolated Git worktree, with concurrent-main retry; preserve the dirty renderer checkout and output artifacts.\n- Add 96 concrete evergreen research topics; exclude used/duplicate topics as before. Exhaustion is a clean no-publication result for daily Shorts, documentaries and social fallback.\n- Extend the existing paper/ink editorial palette to regular Shorts photos, diagrams, captions, and long-form photo/graphics routes while retaining original assets and long-form motion.\n\n## Verification\n- 23 targeted Python/Git regression tests passed, including a simulated concurrent push and dirty renderer checkout.\n- Remotion typecheck, seven caption/layout unit tests, and production bundle passed.\n- Live publication workflows were not rerun. Full ",
         "html_url": "https://github.com/sudip-parajuli/football-shorts-automation/pull/4"
       }
+    },
+    "pull:6091121665": {
+      "repo": "sudip-parajuli/football-shorts-automation",
+      "type": "pull",
+      "date": "2026-12-28T05:05:22Z",
+      "source": {
+        "title": "Use licensed subject-specific football photos and larger original graphics",
+        "number": 5,
+        "merged_at": "2026-12-28T05:05:22Z",
+        "body": "## Changes\n- Match actual football subjects and event context before selecting licensed media; exclude unrelated images and supply credit details.\n- Use larger original illustration artwork, improved media sizing, and a minimum visual coverage diagnostic without relaxing quality gates.\n- Bound the documentary leaderboard entry animation within its existing safe padding; include an actual render-safety regression fixture.\n\n## Validation\nThe prior patch passed 129 Python tests and seven JS tests; this exact rebased revision is running local checks and repository CI. No publication workflow is dispatched. Hold merge until no-publish render and actual visual review are complete.",
+        "html_url": "https://github.com/sudip-parajuli/football-shorts-automation/pull/5"
+      }
     }
   }
 }
