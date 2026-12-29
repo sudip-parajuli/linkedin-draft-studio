@@ -84,6 +84,18 @@
         "body": "## Changes\n- Match actual football subjects and event context before selecting licensed media; exclude unrelated images and supply credit details.\n- Use larger original illustration artwork, improved media sizing, and a minimum visual coverage diagnostic without relaxing quality gates.\n- Bound the documentary leaderboard entry animation within its existing safe padding; include an actual render-safety regression fixture.\n\n## Validation\nThe prior patch passed 129 Python tests and seven JS tests; this exact rebased revision is running local checks and repository CI. No publication workflow is dispatched. Hold merge until no-publish render and actual visual review are complete.",
         "html_url": "https://github.com/sudip-parajuli/football-shorts-automation/pull/5"
       }
+    },
+    "pull:6118325898": {
+      "repo": "sudip-parajuli/football-shorts-automation",
+      "type": "pull",
+      "date": "2026-12-29T12:26:06Z",
+      "source": {
+        "title": "Improve topic-grounded Shorts visuals and source attribution",
+        "number": 6,
+        "merged_at": "2026-12-29T12:26:06Z",
+        "body": "Replaces sparse generic art with substantive, narration-grounded qualification brackets and academy diagrams; includes vetted, credited context photos for generic academy training concepts. Concrete Commons queries and stricter coverage gate distinguish real media and meaningful diagrams from weak decoration. Displayed media credits survive renderer recovery and publication captions, and appear on screen.\n\nVerification: [PR-only CI 52509736935](https://github.com/sudip-parajuli/football-shorts-automation/actions/runs/52509736935) passed editorial, 134 Python tests, typecheck, caption, render safety and full actual-topic previews. Inspected both 1080×1920 H264 previews (631 and 768 frames), including all major transitions and creator/license credit readability. No manual video upload or pai",
+        "html_url": "https://github.com/sudip-parajuli/football-shorts-automation/pull/6"
+      }
     }
   }
 }
