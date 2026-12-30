@@ -96,6 +96,18 @@
         "body": "Replaces sparse generic art with substantive, narration-grounded qualification brackets and academy diagrams; includes vetted, credited context photos for generic academy training concepts. Concrete Commons queries and stricter coverage gate distinguish real media and meaningful diagrams from weak decoration. Displayed media credits survive renderer recovery and publication captions, and appear on screen.\n\nVerification: [PR-only CI 52509736935](https://github.com/sudip-parajuli/football-shorts-automation/actions/runs/52509736935) passed editorial, 134 Python tests, typecheck, caption, render safety and full actual-topic previews. Inspected both 1080×1920 H264 previews (631 and 768 frames), including all major transitions and creator/license credit readability. No manual video upload or pai",
         "html_url": "https://github.com/sudip-parajuli/football-shorts-automation/pull/6"
       }
+    },
+    "pull:6137253103": {
+      "repo": "sudip-parajuli/football-shorts-automation",
+      "type": "pull",
+      "date": "2026-12-30T10:25:10Z",
+      "source": {
+        "title": "Ground Athletic Club explainer in reviewed official evidence and real photos",
+        "number": 7,
+        "merged_at": "2026-12-30T10:25:10Z",
+        "body": "Run #798 was correctly held: 0 real media frames and 24.9% substantive coverage, no upload. Add an exact-topic reviewed evergreen source package (three Athletic Club sources, deterministic evidence IDs and existing editorial validation), verified and credited Wikimedia Commons photographs, and a two-route eligibility diagram. The pack mechanism is reusable for other reviewed topics and doesn't relax the 60% coverage gate, custom-context handling or publication-only history. Local planner passes with two distinct assets and 100% planned credible coverage; the PR-only silent review fixture uses approximate timing, not TTS. Verify hosted CI and the actual MP4 before merging; no publish workflow dispatch.",
+        "html_url": "https://github.com/sudip-parajuli/football-shorts-automation/pull/7"
+      }
     }
   }
 }
